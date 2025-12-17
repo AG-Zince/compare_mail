@@ -1,0 +1,655 @@
+import React, { useState } from 'react';
+import { Mail, Cloud, Users, DollarSign, CheckCircle, XCircle, Shield, LayoutGrid, Award, ArrowRight, ExternalLink, Calculator, TrendingDown, Calendar, CreditCard, Facebook, Youtube } from 'lucide-react';
+
+// Custom Icons for Line and TikTok (since they are not in standard Lucide)
+const LineIcon = ({ className }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+    <path d="M21.35 11.1h-.03c0-3.98-3.84-7.23-8.59-7.23-4.75 0-8.59 3.25-8.59 7.23 0 3.58 3.16 6.57 7.21 7.12.28.06.67.19.76.43.08.24.05.57.03.8-.06.4-.28 1.54-.31 1.86-.05.47.24.93.85.51.46-.32 2.52-2.3 3.44-3.14 2.99-1.57 5.23-4.32 5.23-7.58z" />
+  </svg>
+);
+
+const TiktokIcon = ({ className }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+  </svg>
+);
+
+const EmailComparison2025 = () => {
+  const [activeTab, setActiveTab] = useState('overview');
+  const [selectedNeed, setSelectedNeed] = useState(null);
+  const [numUsers, setNumUsers] = useState(10);
+  const [billingCycle, setBillingCycle] = useState('annual'); // 'annual' or 'monthly'
+  const [isBannerError, setIsBannerError] = useState(false); // State for banner image fallback
+
+  // Pricing structure (THB estimated)
+  const prices = {
+    google: { annual: 250, monthly: 300 },
+    microsoft: { annual: 210, monthly: 250 },
+    zoho: { annual: 105, monthly: 140 }
+  };
+
+  const calculateCost = (serviceKey) => {
+    const pricePerUser = prices[serviceKey][billingCycle];
+    const totalYearly = pricePerUser * numUsers * 12;
+    const totalMonthly = pricePerUser * numUsers;
+    
+    return {
+      perUser: pricePerUser,
+      total: billingCycle === 'annual' ? totalYearly : totalMonthly,
+      label: billingCycle === 'annual' ? 'ต่อปี' : 'ต่อเดือน'
+    };
+  };
+
+  const services = [
+    {
+      id: 'google',
+      name: 'Google Workspace',
+      tier: 'Business Starter',
+      price: billingCycle === 'annual' ? '~250 บาท' : '~300 บาท',
+      priceNote: billingCycle === 'annual' ? '/คน/เดือน (ชำระรายปี)' : '/คน/เดือน (ชำระรายเดือน)',
+      storage: '30 GB',
+      storageDetail: 'รวม Mail + Drive',
+      color: 'bg-blue-600',
+      lightColor: 'bg-blue-50',
+      textColor: 'text-blue-700',
+      borderColor: 'border-blue-200',
+      icon: <LayoutGrid className="w-6 h-6" />,
+      link: 'https://workspace.google.com/intl/th/pricing.html',
+      pros: [
+        'ใช้งานง่าย ทีมคุ้นเคยที่สุด',
+        'แก้งานพร้อมกันได้ลื่นไหล (Real-time)',
+        'AI Gemini ช่วยเขียนเมล/งาน',
+        'ระบบป้องกันสแปมแม่นยำสูง'
+      ],
+      cons: [
+        'ราคาปรับขึ้นปี 2025 (~300 บาท ถ้ารายเดือน)',
+        'พื้นที่น้อย (30GB) เมื่อเทียบกับคู่แข่ง',
+        'การทำงาน Offline ยังสู้ Microsoft ไม่ได้'
+      ],
+      bestFor: 'Collaboration & Ease of Use'
+    },
+    {
+      id: 'microsoft',
+      name: 'Microsoft 365',
+      tier: 'Business Basic',
+      price: billingCycle === 'annual' ? '~210 บาท' : '~250 บาท',
+      priceNote: billingCycle === 'annual' ? '/คน/เดือน (ชำระรายปี)' : '/คน/เดือน (ชำระรายเดือน)',
+      storage: '1 TB + 50GB',
+      storageDetail: 'OneDrive 1TB + Mail 50GB',
+      color: 'bg-indigo-600',
+      lightColor: 'bg-indigo-50',
+      textColor: 'text-indigo-700',
+      borderColor: 'border-indigo-200',
+      icon: <Shield className="w-6 h-6" />,
+      link: 'https://www.microsoft.com/th-th/microsoft-365/business/compare-all-microsoft-365-business-products',
+      pros: [
+        'พื้นที่เยอะที่สุด (1TB) ในราคาเท่านี้',
+        'มาตรฐานไฟล์ Office (Word/Excel) ไม่เพี้ยน',
+        'Teams ประชุมออนไลน์ได้ดีเยี่ยม',
+        'ความปลอดภัยระดับ Enterprise'
+      ],
+      cons: [
+        'แพ็กเกจ Basic ไม่มีโปรแกรมลงเครื่อง (ใช้ผ่านเว็บ)',
+        'หน้า Admin จัดการยาก/ซับซ้อน',
+        'เตรียมขึ้นราคา/คิดเพิ่มถ้ารายเดือน (ปี 2026)'
+      ],
+      bestFor: 'Storage & Office Standard'
+    },
+    {
+      id: 'zoho',
+      name: 'Zoho Workplace',
+      tier: 'Standard',
+      price: billingCycle === 'annual' ? '~105 บาท' : '~140 บาท',
+      priceNote: billingCycle === 'annual' ? '/คน/เดือน (ชำระรายปี)' : '/คน/เดือน (ชำระรายเดือน)',
+      storage: '30 GB + 100GB',
+      storageDetail: 'Mail 30GB + Team 100GB',
+      color: 'bg-emerald-600',
+      lightColor: 'bg-emerald-50',
+      textColor: 'text-emerald-700',
+      borderColor: 'border-emerald-200',
+      icon: <Mail className="w-6 h-6" />,
+      link: 'https://www.zoho.com/th/workplace/pricing.html',
+      pros: [
+        'ราคาถูกที่สุด (ประหยัดงบได้มาก)',
+        'มีแผนใช้ฟรีตลอดชีพ (5 Users)',
+        'ได้แอป Office ออนไลน์ครบชุด',
+        'ปรับแพ็กเกจผสมกันได้ (Mix Plans)'
+      ],
+      cons: [
+        'ฟีเจอร์ Office ไม่เก่งเท่า Microsoft',
+        'คนใช้งานอาจไม่คุ้นเคยเท่า Google',
+        'พื้นที่ Mail เริ่มต้น 10GB (ในแผน Lite ~35 บาท)'
+      ],
+      bestFor: 'Budget & Startups'
+    }
+  ];
+
+  const needs = [
+    { id: 'budget', label: 'เน้นประหยัดงบที่สุด', icon: <DollarSign className="w-4 h-4" />, recommend: 'zoho' },
+    { id: 'storage', label: 'เน้นพื้นที่เก็บไฟล์เยอะๆ', icon: <Cloud className="w-4 h-4" />, recommend: 'microsoft' },
+    { id: 'collab', label: 'เน้นทำงานร่วมกันง่ายๆ', icon: <Users className="w-4 h-4" />, recommend: 'google' },
+    { id: 'office', label: 'ต้องใช้ไฟล์ Word/Excel เป๊ะๆ', icon: <LayoutGrid className="w-4 h-4" />, recommend: 'microsoft' },
+  ];
+
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-800" style={{ fontFamily: '"Prompt", sans-serif' }}>
+      <style>
+        {`
+          @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
+          @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+          .animate-fade-in-up {
+            animation: fadeIn 0.5s ease-out forwards;
+          }
+        `}
+      </style>
+      {/* Header Section */}
+      <div className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-10">
+        <div className="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div className="flex items-center gap-3">
+            <img 
+              src="https://i.postimg.cc/Jh8b2SdJ/logo_ag_zience_02.png" 
+              alt="AG Zience" 
+              className="h-12 w-auto object-contain"
+            />
+            <div>
+              <h1 className="text-xl font-bold leading-tight text-gray-900">เปรียบเทียบบริการอีเมลองค์กร:</h1>
+              <p className="text-xs text-gray-500">Google Workspace vs Microsoft 365 vs Zoho Mail (ธันวาคม 2025)</p>
+            </div>
+          </div>
+          <div className="flex space-x-1 bg-gray-100 p-1 rounded-lg overflow-x-auto">
+            <button
+              onClick={() => setActiveTab('overview')}
+              className={`px-4 py-2 text-sm font-medium rounded-md whitespace-nowrap transition-all ${activeTab === 'overview' ? 'bg-white text-blue-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+            >
+              ภาพรวม & ราคา
+            </button>
+            <button
+              onClick={() => setActiveTab('calculator')}
+              className={`px-4 py-2 text-sm font-medium rounded-md whitespace-nowrap transition-all flex items-center gap-2 ${activeTab === 'calculator' ? 'bg-white text-blue-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+            >
+              <Calculator className="w-4 h-4" /> คำนวณราคา
+            </button>
+            <button
+              onClick={() => setActiveTab('decision')}
+              className={`px-4 py-2 text-sm font-medium rounded-md whitespace-nowrap transition-all ${activeTab === 'decision' ? 'bg-white text-blue-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+            >
+              ช่วยตัดสินใจ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <main className="max-w-6xl mx-auto px-4 pt-8 pb-12">
+        
+        {/* Intro Banner */}
+        <div className="text-center mb-10">
+          <h2 className="text-3xl font-extrabold text-gray-900 sm:text-4xl mb-3">
+            เลือกอีเมลองค์กรไหนดี?
+          </h2>
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            เปรียบเทียบราคา พื้นที่ และความคุ้มค่า ล่าสุด ธันวาคม 2025
+          </p>
+        </div>
+
+        {activeTab === 'overview' && (
+          <>
+             {/* Billing Toggle for Overview */}
+             <div className="flex justify-center mb-8">
+              <div className="bg-gray-100 p-1 rounded-lg flex items-center">
+                <button
+                  onClick={() => setBillingCycle('annual')}
+                  className={`px-4 py-2 text-sm font-medium rounded-md transition-all flex items-center gap-2 ${billingCycle === 'annual' ? 'bg-white text-blue-600 shadow-sm' : 'text-gray-500'}`}
+                >
+                  <Calendar className="w-4 h-4" /> รายปี (ถูกกว่า)
+                </button>
+                <button
+                  onClick={() => setBillingCycle('monthly')}
+                  className={`px-4 py-2 text-sm font-medium rounded-md transition-all flex items-center gap-2 ${billingCycle === 'monthly' ? 'bg-white text-blue-600 shadow-sm' : 'text-gray-500'}`}
+                >
+                  <CreditCard className="w-4 h-4" /> รายเดือน (ยืดหยุ่น)
+                </button>
+              </div>
+            </div>
+
+            {/* Comparison Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+              {services.map((service) => (
+                <div key={service.id} className="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 hover:shadow-2xl transition-shadow duration-300 flex flex-col h-full relative group">
+                  {/* Top Bar Accent */}
+                  <div className={`h-2 w-full ${service.color}`}></div>
+                  
+                  <div className="p-6 flex-grow flex flex-col">
+                    <div className="flex justify-between items-start mb-4">
+                      <div className={`p-3 rounded-xl ${service.lightColor} ${service.textColor}`}>
+                        {service.icon}
+                      </div>
+                      <span className={`text-xs font-bold px-2 py-1 rounded-full uppercase tracking-wide ${service.lightColor} ${service.textColor}`}>
+                        {service.id === 'zoho' ? 'Budget Choice' : service.id === 'microsoft' ? 'Best Value' : 'Popular'}
+                      </span>
+                    </div>
+
+                    <h3 className="text-xl font-bold text-gray-900">{service.name}</h3>
+                    <p className="text-sm text-gray-500 mb-4">{service.tier}</p>
+
+                    <div className="mb-6">
+                      <div className="flex items-baseline">
+                        <span className="text-3xl font-extrabold text-gray-900">{service.price}</span>
+                        <span className="text-sm text-gray-500 ml-1">/คน</span>
+                      </div>
+                      <p className="text-xs text-gray-400 mt-1">{service.priceNote}</p>
+                    </div>
+
+                    <div className="flex items-center gap-3 mb-6 p-3 bg-gray-50 rounded-lg border border-gray-100">
+                      <Cloud className="w-5 h-5 text-gray-400" />
+                      <div>
+                        <p className="text-sm font-bold text-gray-700">{service.storage}</p>
+                        <p className="text-xs text-gray-400">{service.storageDetail}</p>
+                      </div>
+                    </div>
+
+                    <div className="space-y-3 mb-6 flex-grow">
+                      <p className="text-xs font-bold text-gray-400 uppercase tracking-wider">จุดเด่น</p>
+                      {service.pros.map((pro, idx) => (
+                        <div key={idx} className="flex items-start gap-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-600 leading-tight">{pro}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                     <div className="space-y-2 mt-4 pt-4 border-t border-gray-100">
+                       <p className="text-xs font-bold text-gray-400 uppercase tracking-wider">ข้อควรพิจารณา</p>
+                      {service.cons.map((con, idx) => (
+                        <div key={idx} className="flex items-start gap-2 opacity-75">
+                          <XCircle className="w-4 h-4 text-red-400 mt-0.5 flex-shrink-0" />
+                          <span className="text-xs text-gray-500 leading-tight">{con}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  
+                  <div className={`p-4 ${service.lightColor} border-t ${service.borderColor} mt-auto text-center flex flex-col gap-3`}>
+                    <p className={`text-sm font-semibold ${service.textColor}`}>
+                      เหมาะสำหรับ: {service.bestFor}
+                    </p>
+                    <a 
+                      href={service.link} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className={`w-full py-2.5 rounded-lg font-bold text-white shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2 ${service.color} hover:opacity-90`}
+                    >
+                      ไปที่หน้าสมัคร <ExternalLink className="w-4 h-4" />
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Detailed Table Section */}
+            <div className="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden mb-12">
+              <div className="bg-gray-50 px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                <h3 className="font-bold text-gray-800 flex items-center gap-2">
+                  <Award className="w-5 h-5 text-yellow-500" />
+                  ตารางสรุปแบบละเอียด (ข้อมูล ธ.ค. 2025)
+                </h3>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm text-left">
+                  <thead className="text-xs text-gray-500 uppercase bg-gray-50 border-b">
+                    <tr>
+                      <th className="px-6 py-3 font-medium">ฟีเจอร์</th>
+                      <th className="px-6 py-3 font-bold text-blue-600">Google Workspace <br/><span className="text-[10px] font-normal text-gray-400">Starter</span></th>
+                      <th className="px-6 py-3 font-bold text-indigo-600">Microsoft 365 <br/><span className="text-[10px] font-normal text-gray-400">Business Basic</span></th>
+                      <th className="px-6 py-3 font-bold text-emerald-600">Zoho Workplace <br/><span className="text-[10px] font-normal text-gray-400">Standard</span></th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-100">
+                    <tr className="hover:bg-gray-50">
+                      <td className="px-6 py-4 font-medium text-gray-900">ราคา (บาท/คน)</td>
+                      <td className="px-6 py-4 text-gray-700">~250 (ปี) / ~300 (เดือน)</td>
+                      <td className="px-6 py-4 text-gray-700">~210 (ปี) / ~250 (เดือน)</td>
+                      <td className="px-6 py-4 text-emerald-600 font-bold">~105 (ปี) / ~140 (เดือน)</td>
+                    </tr>
+                    <tr className="hover:bg-gray-50">
+                      <td className="px-6 py-4 font-medium text-gray-900">พื้นที่เก็บข้อมูล</td>
+                      <td className="px-6 py-4 text-gray-600">30 GB รวม</td>
+                      <td className="px-6 py-4 text-indigo-600 font-bold">1 TB + 50GB Mail</td>
+                      <td className="px-6 py-4 text-gray-600">30GB Mail + 100GB Team</td>
+                    </tr>
+                    <tr className="hover:bg-gray-50">
+                      <td className="px-6 py-4 font-medium text-gray-900">แอป Office</td>
+                      <td className="px-6 py-4 text-gray-600">Google Docs (Web Only)</td>
+                      <td className="px-6 py-4 text-gray-600">MS Office (Web/Mobile Only)</td>
+                      <td className="px-6 py-4 text-gray-600">Zoho Writer/Sheet (Web Only)</td>
+                    </tr>
+                    <tr className="hover:bg-gray-50">
+                      <td className="px-6 py-4 font-medium text-gray-900">การประชุมออนไลน์</td>
+                      <td className="px-6 py-4 text-gray-600">Google Meet (100 คน)</td>
+                      <td className="px-6 py-4 text-gray-600">MS Teams (300 คน)</td>
+                      <td className="px-6 py-4 text-gray-600">Zoho Meeting</td>
+                    </tr>
+                    <tr className="hover:bg-gray-50">
+                      <td className="px-6 py-4 font-medium text-gray-900">แผนฟรี/ทดลอง</td>
+                      <td className="px-6 py-4 text-gray-600">ทดลองฟรี 14 วัน</td>
+                      <td className="px-6 py-4 text-gray-600">ทดลองฟรี 1 เดือน</td>
+                      <td className="px-6 py-4 text-emerald-600 font-bold">ฟรีตลอดชีพ (5 Users)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </>
+        )}
+
+        {activeTab === 'calculator' && (
+          <div className="max-w-4xl mx-auto animate-fade-in-up">
+            <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-8 mb-8">
+              <div className="text-center mb-8">
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">คำนวณงบประมาณ {billingCycle === 'annual' ? 'รายปี (เบ็ดเสร็จ)' : 'รายเดือน'}</h3>
+                <p className="text-gray-500">ระบุจำนวนผู้ใช้งานเพื่อดูค่าใช้จ่ายรวมและเปรียบเทียบความคุ้มค่า</p>
+              </div>
+
+              {/* Calculator Settings */}
+              <div className="flex flex-col md:flex-row justify-center items-center gap-6 mb-10">
+                {/* Users Input */}
+                <div className="w-full max-w-xs">
+                    <label className="block text-sm font-medium text-gray-700 mb-2 text-center">จำนวนผู้ใช้งาน (Users)</label>
+                    <div className="relative flex items-center">
+                    <button 
+                        onClick={() => setNumUsers(Math.max(1, numUsers - 1))}
+                        className="bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold py-3 px-4 rounded-l-lg border border-gray-300"
+                    >
+                        -
+                    </button>
+                    <input
+                        type="number"
+                        min="1"
+                        value={numUsers}
+                        onChange={(e) => setNumUsers(Math.max(1, parseInt(e.target.value) || 0))}
+                        className="block w-full text-center py-3 border-y border-gray-300 text-2xl font-bold text-gray-900 focus:ring-blue-500 focus:border-blue-500"
+                    />
+                    <button 
+                        onClick={() => setNumUsers(numUsers + 1)}
+                        className="bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold py-3 px-4 rounded-r-lg border border-gray-300"
+                    >
+                        +
+                    </button>
+                    </div>
+                </div>
+
+                {/* Billing Cycle Toggle */}
+                <div className="w-full max-w-xs">
+                    <label className="block text-sm font-medium text-gray-700 mb-2 text-center">รูปแบบการชำระเงิน</label>
+                    <div className="flex bg-gray-100 p-1 rounded-lg">
+                        <button
+                            onClick={() => setBillingCycle('annual')}
+                            className={`flex-1 py-3 text-sm font-bold rounded-md transition-all flex items-center justify-center gap-2 ${billingCycle === 'annual' ? 'bg-white text-blue-600 shadow-sm' : 'text-gray-500'}`}
+                        >
+                            รายปี
+                        </button>
+                        <button
+                            onClick={() => setBillingCycle('monthly')}
+                            className={`flex-1 py-3 text-sm font-bold rounded-md transition-all flex items-center justify-center gap-2 ${billingCycle === 'monthly' ? 'bg-white text-blue-600 shadow-sm' : 'text-gray-500'}`}
+                        >
+                            รายเดือน
+                        </button>
+                    </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {/* Zoho Card */}
+                <div className="border-2 border-emerald-100 bg-emerald-50/50 rounded-xl p-6 relative overflow-hidden">
+                  <div className="absolute top-0 right-0 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">
+                    ประหยัดสุด
+                  </div>
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="p-2 bg-emerald-100 rounded-lg text-emerald-600">
+                      <Mail className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-gray-900">Zoho Workplace</h4>
+                      <p className="text-xs text-gray-500">Standard Plan</p>
+                    </div>
+                  </div>
+                  <div className="mb-4">
+                    <p className="text-sm text-gray-500 mb-1">ค่าใช้จ่ายรวม{calculateCost('zoho').label}</p>
+                    <p className="text-3xl font-extrabold text-emerald-600">{calculateCost('zoho').total.toLocaleString()} <span className="text-sm font-normal text-gray-500">บาท</span></p>
+                    <p className="text-xs text-gray-400 mt-1">เฉลี่ย {calculateCost('zoho').perUser} บาท/คน/เดือน</p>
+                  </div>
+                  <div className="pt-4 border-t border-emerald-200">
+                     <p className="text-sm text-emerald-700 font-medium flex items-center gap-2">
+                       <TrendingDown className="w-4 h-4" />
+                       ประหยัดกว่า Google {(calculateCost('google').total - calculateCost('zoho').total).toLocaleString()} บาท
+                     </p>
+                  </div>
+                </div>
+
+                {/* Microsoft Card */}
+                <div className="border border-indigo-100 bg-white rounded-xl p-6">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="p-2 bg-indigo-100 rounded-lg text-indigo-600">
+                      <Shield className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-gray-900">Microsoft 365</h4>
+                      <p className="text-xs text-gray-500">Business Basic</p>
+                    </div>
+                  </div>
+                  <div className="mb-4">
+                     <p className="text-sm text-gray-500 mb-1">ค่าใช้จ่ายรวม{calculateCost('microsoft').label}</p>
+                    <p className="text-3xl font-extrabold text-indigo-600">{calculateCost('microsoft').total.toLocaleString()} <span className="text-sm font-normal text-gray-500">บาท</span></p>
+                    <p className="text-xs text-gray-400 mt-1">เฉลี่ย {calculateCost('microsoft').perUser} บาท/คน/เดือน</p>
+                  </div>
+                  <div className="pt-4 border-t border-gray-100">
+                     <p className="text-xs text-gray-400 text-center">
+                       รวม OneDrive 1TB ต่อผู้ใช้
+                     </p>
+                  </div>
+                </div>
+
+                {/* Google Card */}
+                <div className="border border-blue-100 bg-white rounded-xl p-6">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="p-2 bg-blue-100 rounded-lg text-blue-600">
+                      <LayoutGrid className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-gray-900">Google Workspace</h4>
+                      <p className="text-xs text-gray-500">Business Starter</p>
+                    </div>
+                  </div>
+                  <div className="mb-4">
+                     <p className="text-sm text-gray-500 mb-1">ค่าใช้จ่ายรวม{calculateCost('google').label}</p>
+                    <p className="text-3xl font-extrabold text-blue-600">{calculateCost('google').total.toLocaleString()} <span className="text-sm font-normal text-gray-500">บาท</span></p>
+                    <p className="text-xs text-gray-400 mt-1">เฉลี่ย {calculateCost('google').perUser} บาท/คน/เดือน</p>
+                  </div>
+                  <div className="pt-4 border-t border-gray-100">
+                     <p className="text-xs text-gray-400 text-center">
+                       ใช้งานง่ายที่สุดสำหรับทีม
+                     </p>
+                  </div>
+                </div>
+              </div>
+
+               <div className="mt-8 bg-gray-50 rounded-lg p-4 text-center text-xs text-gray-500">
+                  หมายเหตุ: ราคา "รายเดือน" (Monthly Flexible) มักจะสูงกว่าราคาเฉลี่ยต่อเดือนของแพ็กเกจ "รายปี" ประมาณ 15-20% แต่ให้ความยืดหยุ่นในการยกเลิกได้ตลอดเวลา
+               </div>
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'decision' && (
+          <div className="max-w-4xl mx-auto">
+             <div className="text-center mb-8 animate-fade-in-up">
+                <h3 className="text-2xl font-bold text-gray-800">คุณให้ความสำคัญกับอะไรมากที่สุด?</h3>
+                <p className="text-gray-500 mt-2">คลิกที่หัวข้อเพื่อดูคำแนะนำของเรา</p>
+             </div>
+
+             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+               {needs.map((need) => (
+                 <button
+                   key={need.id}
+                   onClick={() => setSelectedNeed(need.id)}
+                   className={`p-4 rounded-xl border-2 transition-all duration-300 flex flex-col items-center justify-center gap-3 h-32
+                     ${selectedNeed === need.id 
+                       ? 'border-blue-500 bg-blue-50 text-blue-700 shadow-md transform scale-105' 
+                       : 'border-gray-100 bg-white text-gray-600 hover:border-blue-200 hover:bg-gray-50'}`}
+                 >
+                   <div className={`p-2 rounded-full ${selectedNeed === need.id ? 'bg-blue-200' : 'bg-gray-100'}`}>
+                     {need.icon}
+                   </div>
+                   <span className="font-semibold text-sm text-center">{need.label}</span>
+                 </button>
+               ))}
+             </div>
+
+             {selectedNeed && (
+               <div className="bg-white rounded-2xl shadow-xl p-8 border border-blue-100 animate-fade-in">
+                 <div className="flex flex-col md:flex-row items-center gap-8">
+                   <div className="flex-1">
+                     <h4 className="text-lg font-semibold text-gray-500 uppercase tracking-wide mb-1">คำแนะนำของเรา</h4>
+                     <h2 className="text-3xl font-bold text-gray-900 mb-4">
+                       คุณเหมาะกับ <span className={`
+                         ${selectedNeed === 'budget' ? 'text-emerald-600' : ''}
+                         ${selectedNeed === 'storage' || selectedNeed === 'office' ? 'text-indigo-600' : ''}
+                         ${selectedNeed === 'collab' ? 'text-blue-600' : ''}
+                       `}>
+                         {services.find(s => s.id === needs.find(n => n.id === selectedNeed).recommend).name}
+                       </span>
+                     </h2>
+                     <p className="text-gray-700 text-lg leading-relaxed mb-4">
+                       {selectedNeed === 'budget' && "เพราะ Zoho ให้ความคุ้มค่าสูงสุดสำหรับงบประมาณจำกัด จ่ายเพียงปีละ ~1,260 บาท ต่อคน (ประมาณพันต้นๆ) แถมได้ฟีเจอร์ครบ หรือจะเริ่มจากแผนฟรีสำหรับทีมเล็กก็ได้"}
+                       {selectedNeed === 'storage' && "เพราะ Microsoft 365 ให้พื้นที่มหาศาล (1TB) ซึ่งมากกว่าคู่แข่งถึง 30 เท่าในราคาใกล้เคียงกัน เหมาะมากถ้าต้องเก็บไฟล์ใหญ่ๆ"}
+                       {selectedNeed === 'office' && "เพราะไม่มีอะไรแทนที่ Microsoft Office ต้นฉบับได้ดีเท่าตัวมันเอง หากงานของคุณต้องส่งไฟล์ Word/Excel ให้ลูกค้าบ่อยๆ เลือก Microsoft จะลดปัญหาไฟล์เพี้ยนได้ดีที่สุด"}
+                       {selectedNeed === 'collab' && "เพราะ Google Workspace ออกแบบมาเพื่อการทำงานบน Cloud ตั้งแต่ต้น การแก้เอกสารพร้อมกันลื่นไหลที่สุด และหน้าตา Gmail ที่ทุกคนคุ้นเคยช่วยลดเวลาเรียนรู้ระบบใหม่"}
+                     </p>
+
+                     <a 
+                        href={services.find(s => s.id === needs.find(n => n.id === selectedNeed).recommend).link}
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className={`inline-flex items-center gap-2 px-6 py-2.5 rounded-lg font-bold text-white shadow-md hover:shadow-lg transition-all mb-4
+                          ${selectedNeed === 'budget' ? 'bg-emerald-600 hover:bg-emerald-700' : ''}
+                          ${selectedNeed === 'storage' || selectedNeed === 'office' ? 'bg-indigo-600 hover:bg-indigo-700' : ''}
+                          ${selectedNeed === 'collab' ? 'bg-blue-600 hover:bg-blue-700' : ''}
+                        `}
+                      >
+                        ดูแพ็กเกจและสมัครใช้งาน <ExternalLink className="w-4 h-4" />
+                      </a>
+                     
+                     <div className="mt-2 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                      <div className="flex items-center gap-2 mb-2">
+                         <ArrowRight className="w-4 h-4 text-blue-500" />
+                         <span className="font-bold text-gray-800 text-sm">เพิ่มเติมสำหรับองค์กร ~30 คน</span>
+                      </div>
+                      <p className="text-sm text-gray-600">
+                        {selectedNeed === 'budget' 
+                          ? "คุณจะประหยัดงบได้เกือบ 40,000 บาท/ปี เมื่อเทียบกับการใช้ Google/Microsoft"
+                          : "สำหรับการใช้งาน 30 คน การลงทุนเพิ่มอีกนิดเพื่อให้ได้เครื่องมือที่ตรงจุด จะคุ้มค่ากว่าในระยะยาวในแง่ Productivity"}
+                      </p>
+                   </div>
+                 </div>
+
+                  <div className="w-full md:w-1/3 flex justify-center mt-6 md:mt-0">
+                      {/* Dynamic Icon Display */}
+                      <div className={`w-32 h-32 rounded-full flex items-center justify-center shadow-inner
+                        ${selectedNeed === 'budget' ? 'bg-emerald-100 text-emerald-600' : ''}
+                        ${selectedNeed === 'storage' || selectedNeed === 'office' ? 'bg-indigo-100 text-indigo-600' : ''}
+                        ${selectedNeed === 'collab' ? 'bg-blue-100 text-blue-600' : ''}
+                      `}>
+                        {selectedNeed === 'budget' && <DollarSign className="w-16 h-16" />}
+                        {selectedNeed === 'storage' && <Cloud className="w-16 h-16" />}
+                        {selectedNeed === 'office' && <Shield className="w-16 h-16" />}
+                        {selectedNeed === 'collab' && <Users className="w-16 h-16" />}
+                      </div>
+                   </div>
+
+               </div>
+               </div>
+             )}
+          </div>
+        )}
+      </main>
+
+       {/* --- NEW SECTION START (Transformed from HTML) --- */}
+       <section className="py-10 bg-white border-t border-gray-100">
+        <div className="max-w-7xl mx-auto px-4">
+            {/* 1. Image Banner (Primary View) - Requires 'contact2.webp' in folder */}
+            {!isBannerError ? (
+                 <img
+                    src="contact2.webp"
+                    alt="Contact Channels AG-ZIENCE"
+                    className="w-full h-auto rounded-xl shadow-sm object-contain mx-auto"
+                    onError={() => setIsBannerError(true)}
+                 />
+            ) : (
+                /* 2. Responsive Fallback (Shows if image is broken or missing) */
+                <div id="contact-fallback">
+                    <div className="flex flex-col lg:flex-row items-center justify-between gap-8 p-6 bg-gray-50 rounded-2xl border border-gray-200">
+                        
+                        {/* Left: Logos */}
+                        <div className="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
+                            {/* AG-ZIENCE Image Logo */}
+                            <div className="w-48 h-auto flex-shrink-0">
+                                <img src="https://i.postimg.cc/Jh8b2SdJ/logo-ag-zience-02.png" alt="AG-ZIENCE Logo" className="w-full h-full object-contain" />
+                            </div>
+                            {/* Thippruk Logo */}
+                            <div className="w-20 h-20 bg-white rounded-lg p-2 shadow-sm border border-gray-100 flex-shrink-0">
+                                <img src="https://i.postimg.cc/FR0vwZg8/logo-thippruk-stork-white-01.png" alt="Thippruk" className="w-full h-full object-contain" />
+                            </div>
+                        </div>
+
+                        {/* Middle: Social Links */}
+                        <div className="flex flex-col gap-3 w-full max-w-lg">
+                            {/* Facebook */}
+                            <a href="https://www.facebook.com/groups/159157714503728/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-white p-2 rounded-lg shadow-sm hover:bg-blue-50 transition-colors border border-gray-100 group">
+                                <Facebook className="text-blue-600 w-8 h-8 group-hover:scale-110 transition-transform" />
+                                <span className="font-medium text-gray-700 group-hover:text-blue-700">ใส่ปุ๋ยให้ถูกพืชก็งาม by อ.ภพ</span>
+                            </a>
+                            {/* Line OpenChat */}
+                            <a href="https://line.me/ti/g2/I7FoCIyNFx5P3g3duDjoq9AYF4OYvE6ZERNBfQ?utm_source=invitation&utm_medium=QR_code&utm_campaign=default" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-white p-2 rounded-lg shadow-sm hover:bg-green-50 transition-colors border border-gray-100 group">
+                                <LineIcon className="text-green-500 w-8 h-8 group-hover:scale-110 transition-transform" />
+                                <div className="flex flex-col">
+                                    <span className="font-medium text-gray-700 group-hover:text-green-700">ปุ๋ยอ.ภพ #ทุเรียนคุณภาพ</span>
+                                    <span className="text-xs text-green-600 bg-green-100 px-2 py-0.5 rounded-full w-fit">OpenChat</span>
+                                </div>
+                            </a>
+                            {/* TikTok */}
+                            <a href="https://vt.tiktok.com/ZSAUQpRvp/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-white p-2 rounded-lg shadow-sm hover:bg-gray-50 transition-colors border border-gray-100 group">
+                                <TiktokIcon className="text-black w-8 h-8 group-hover:scale-110 transition-transform" />
+                                <span className="font-medium text-gray-700 group-hover:text-black">metalpob</span>
+                            </a>
+                            {/* YouTube */}
+                            <a href="https://www.youtube.com/@ajarnpobsak1613" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-white p-2 rounded-lg shadow-sm hover:bg-red-50 transition-colors border border-gray-100 group">
+                                <Youtube className="text-red-600 w-8 h-8 group-hover:scale-110 transition-transform" />
+                                <span className="font-medium text-gray-700 group-hover:text-red-700">Ajarn Pobsak</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            )}
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-gray-400 py-8">
+        <div className="max-w-6xl mx-auto px-4 text-center">
+            <div className="flex justify-center gap-2 mb-4 flex-wrap">
+                <span className="text-green-500">#ปุ๋ยอาจารย์ภพ</span>
+                <span className="text-white">#agz</span>
+                <span className="text-green-500">#สาระดีๆ</span>
+                <span className="text-white">#ใส่ปุ๋ยให้ถูกพืชก็งาม</span>
+            </div>
+            <p className="text-sm">© 2024 สาระดีๆ จากปุ๋ยอ.ภพ เพื่อพี่น้องชาวสวนทุเรียน</p>
+        </div>
+      </footer>
+       {/* --- NEW SECTION END --- */}
+    </div>
+  );
+};
+
+export default EmailComparison2025;
